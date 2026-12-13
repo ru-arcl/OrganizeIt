@@ -1,6 +1,8 @@
-# OrganizeIt
+# OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements
 
-Run a tabletop organization task from [OrganizeIt-Dataset](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset) in SAPIEN and save a teleport video. The pipeline runs the local models sequentially on one GPU. Planning and goal image editing call the model provider in `config.toml`.
+[arXiv:2612.04581](https://arxiv.org/abs/2612.04581) · **AAAI 2027** · [Dataset](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset) · [Citation](#citation)
+
+Run a tabletop organization task from OrganizeIt-Dataset in SAPIEN and save a teleport video. The pipeline runs the local models sequentially on one GPU. Planning and goal image editing call the model provider in `config.toml`.
 
 **Simulation only.** The pipeline reads object masks for the current scene from the dataset’s ground-truth instance map. SAM3 segments the tabletop and generated goal image. RecGen reconstructs object meshes, Depth Anything 3 estimates goal depth, and RGBTrack estimates target poses. The planner optimizes the layout and orders the simulated moves. No physical robot or worker services are needed.
 
@@ -121,3 +123,21 @@ The original OrganizeIt code and documentation are released under the [MIT Licen
 Third-party code and model weights retain their own terms. In particular, RGBTrack restricts use to non-commercial research or evaluation. See [Third-party notices](THIRD_PARTY_NOTICES.md) for the terms covering the SAM3 and RGBTrack patches.
 
 [OrganizeIt-Dataset](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/LICENSE) is licensed separately. Its original annotations, prompts and scene arrangements are available under CC BY 4.0. Models and textures retain their upstream licenses.
+
+## Citation
+
+If you use OrganizeIt or its dataset in your research, please cite our paper.
+
+```bibtex
+@inproceedings{huang2027organizeit,
+  title     = {{OrganizeIt}: Compiling Generated Images into Tidy Tabletop Arrangements},
+  author    = {Huang, Junshan and Ke, Xiyu and Li, Jintong and Liu, Litao and
+               Zhang, Duo and Yu, Jingjin},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  eprint    = {2612.04581},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url       = {https://arxiv.org/abs/2612.04581}
+}
+```
