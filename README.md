@@ -112,4 +112,12 @@ Verification checks clearance for lifting the moved object or group and consiste
 
 ## Sources
 
-The local simulator uses the OrganizeIt scene and asset loaders. The installer fetches SAM3, Depth Anything 3, RecGen, RGBTrack, BOP Toolkit, PyTorch3D and nvdiffrast from their upstream repositories. See `install.sh` for revisions and `patches/` for the SAM3 text batching, lazy video imports and RGBTrack changes. The source projects, weights and dataset assets retain their respective terms.
+The local simulator uses the OrganizeIt scene and asset loaders. The installer fetches SAM3, Depth Anything 3, RecGen, RGBTrack, BOP Toolkit, PyTorch3D and nvdiffrast from their upstream repositories. See `install.sh` for revisions and `patches/` for the SAM3 text batching, lazy video imports and RGBTrack changes.
+
+## License
+
+The original OrganizeIt code and documentation are released under the [MIT License](LICENSE).
+
+Third-party code and model weights retain their own terms. In particular, RGBTrack restricts use to non-commercial research or evaluation. See [Third-party notices](THIRD_PARTY_NOTICES.md) for the terms covering the SAM3 and RGBTrack patches.
+
+[OrganizeIt-Dataset](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/LICENSE) is licensed separately. Its original annotations, prompts and scene arrangements are available under CC BY 4.0. Models and textures retain their upstream licenses.
