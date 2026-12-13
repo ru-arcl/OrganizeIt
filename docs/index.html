@@ -1,10 +1,225 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" id="top">
 <head>
-    <title>OrganizeIt</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements</title>
+  <meta name="description" content="OrganizeIt turns a cluttered tabletop and a short request into a tidy arrangement a robot can execute. Explore 1,000 paired scenes and four UR5e demonstrations. Rutgers University, AAAI 2027.">
+  <meta property="og:title" content="OrganizeIt | Rutgers University · AAAI 2027">
+  <meta property="og:description" content="Compiling Generated Images into Tidy Tabletop Arrangements">
+  <meta property="og:image" content="https://ru-arcl.github.io/OrganizeIt/img/project-title.png">
+  <meta property="og:image:alt" content="OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements, Rutgers University, AAAI 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.6 17 4.6 17 0v-13M3.5 12c0 4.6 17 4.6 17 0"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><path d="M8 3h3a4 4 0 0 1 2 7l-3 1.5 3 4M7 9l-2 2a3 3 0 0 0 0 4l3 3m6-13h4v4h-4M18 7l3 2v3m-6 0V9l3-2M5 21h12l-2-4H7z"/><circle cx="8" cy="6" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="topnav" aria-label="Project">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">OrganizeIt</a>
+      <button class="menu" type="button" aria-expanded="false" aria-label="Navigation menu" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+      <div id="nav-links" class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#robot">Real Robot</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+        <a class="code" href="https://github.com/ru-arcl/OrganizeIt" target="_blank" rel="noopener">Code</a>
+      </div>
+    </div>
+  </nav>
+  <header class="wrap hero">
     <h1>OrganizeIt</h1>
-    <p>Coming soon.</p>
+    <p class="subtitle">Compiling Generated Images into Tidy Tabletop Arrangements</p>
+    <p class="venue"><span aria-hidden="true">🎉</span> Accepted to <strong>AAAI 2027</strong>!</p>
+    <p class="authors">
+      <span>Junshan Huang</span><span>Xiyu Ke</span><span>Jintong Li</span>
+      <a href="https://litaoliu01.github.io/">Litao Liu</a><span>Duo Zhang</span><a href="https://arc-l.github.io/">Jingjin Yu</a>
+    </p>
+    <p class="affiliation">Rutgers University</p>
+    <div class="links">
+      <a href="https://arxiv.org/abs/2612.04581" target="_blank" rel="noopener"><svg><use href="#i-paper"/></svg>Paper</a>
+      <a href="https://github.com/ru-arcl/OrganizeIt" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>Code</a>
+      <a href="#video"><svg><use href="#i-video"/></svg>Video</a>
+      <a href="#dataset"><svg><use href="#i-data"/></svg>Dataset</a>
+      <a href="#robot"><svg><use href="#i-robot"/></svg>Real Robot</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <figure id="video" class="wrap overview">
+      <div class="player">
+        <video id="project-video" controls playsinline preload="none" poster="img/project-title.png" src="vid/project-video.mp4" aria-label="OrganizeIt overview with narration and English captions"></video>
+        <button id="watch" aria-label="Play the OrganizeIt project video, 4 minutes 47 seconds" hidden>
+          <span class="cover-type">
+            <span class="cover-venue">AAAI 2027</span>
+            <span class="cover-title">OrganizeIt<span>Compiling Generated Images into Tidy Tabletop Arrangements</span></span>
+            <span class="cover-authors"><span>Junshan Huang, Xiyu Ke, Jintong Li,</span> <span>Litao Liu, Duo Zhang, Jingjin Yu</span></span>
+            <span class="cover-school">Rutgers University</span>
+            <span class="play"><span><svg><use href="#i-play"/></svg></span> Watch video <small>4:47</small></span>
+          </span>
+        </button>
+      </div>
+      <figcaption><strong>OrganizeIt in action.</strong> From a single RGB-D observation to a tidy table, with a preview the user can revise before the robot moves.</figcaption>
+    </figure>
+
+    <section id="abstract">
+      <div class="wrap narrow">
+        <h2>Abstract</h2>
+        <p>When someone asks a robot to “organize it,” they rarely specify where to put each object. <strong>OrganizeIt</strong> uses a vision-language model to infer what the user needs and an image generator to show them a possible arrangement. The challenge is turning that picture into precise placements. Even small errors can spoil a row of evenly spaced objects.</p>
+        <p>OrganizeIt compiles the preview into a program. The vision-language model describes how the objects relate to each other, and 3D perception measures their positions, orientations and spacing. The program computes all target poses together and lets the robot check its work. We evaluate the method on 1,000 human-verified scenes, compare it with SG-Bot on 90 scenes, and test it on a UR5e arm in four everyday settings.</p>
+      </div>
+    </section>
+
+    <section id="method" class="alt">
+      <div class="wrap">
+        <h2>Method</h2>
+        <p class="lead">A generated image shows what the table could look like. An arrangement program tells the robot how to get there.</p>
+        <figure class="pipeline">
+          <a href="img/method.jpg" data-zoom><img src="img/method.jpg" width="2543" height="1256" loading="lazy" alt="OrganizeIt pipeline from goal generation through structure extraction, metric grounding, execution and repair."><span class="zoom"><svg><use href="#i-zoom"/></svg></span></a>
+          <figcaption>In this example, the program keeps the fork, plate and cup aligned while the robot adjusts the spacing.</figcaption>
+        </figure>
+        <div class="steps">
+          <article><h3>Generate a preview</h3><p>The model turns the request into a plan for each object. An image generator renders a tidy scene that the user can inspect and edit.</p></article>
+          <article><h3>Compile the layout</h3><p>The language model identifies rows, groups and alignments. Perception fits 3D shapes to the preview to fill in distances and angles.</p></article>
+          <article><h3>Execute and repair</h3><p>The robot orders its moves to avoid collisions, checks the result against the same program and corrects placements that drifted.</p></article>
+        </div>
+        <details class="extra" id="insight">
+          <summary>Why do both language and perception matter?</summary>
+          <div class="comparison">
+            <figure><img src="img/obs-goal.jpg" alt="Generated target place setting" loading="lazy"><figcaption>Generated goal</figcaption></figure>
+            <figure><img src="img/obs-perc.jpg" alt="Cutlery misaligned with the plate" loading="lazy"><figcaption>Perception only</figcaption></figure>
+            <figure><img src="img/obs-vlm.jpg" alt="Cutlery too far from the plate" loading="lazy"><figcaption>VLM only</figcaption></figure>
+            <figure><img src="img/obs-ours.jpg" alt="Fork and knife aligned beside the plate" loading="lazy"><figcaption>OrganizeIt</figcaption></figure>
+          </div>
+          <p>The fork and knife can each land close to their target and still look crooked together. The language model identifies the alignment. Perception measures the gap between each utensil and the plate.</p>
+          <div class="duo">
+            <figure><video src="vid/execute.mp4" poster="vid/execute.jpg" controls playsinline muted loop preload="none" aria-label="Robot executing the arrangement"></video><figcaption>Execution</figcaption></figure>
+            <figure><video src="vid/repair.mp4" poster="vid/repair.jpg" controls playsinline muted loop preload="none" aria-label="Robot repairing a placement"></video><figcaption>Repair</figcaption></figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="wrap">
+        <h2>The OrganizeIt Dataset</h2>
+        <p class="lead">The dataset covers 72 daily activities in 1,000 scenes. Explore one example from each of the ten settings and compare the cluttered table with a human-designed arrangement.</p>
+        <article class="viewer" id="scene-card" aria-label="Dataset examples" aria-roledescription="carousel">
+          <div class="viewer-head">
+            <div class="title-line"><h3 id="scene-title"></h3><span id="scene-meta"></span></div>
+            <div class="switch" aria-label="Comparison mode" role="group">
+              <button data-mode="pair" aria-pressed="true">Side by side</button>
+              <button data-mode="slider" aria-pressed="false">Slider</button>
+            </div>
+          </div>
+          <div class="scene-stage" data-mode="pair" id="scene-stage">
+            <figure><img id="input-img" alt="" width="1280" height="720"><figcaption>Messy input</figcaption></figure>
+            <figure><img id="tidy-img" alt="" width="1280" height="720"><figcaption>Human reference</figcaption></figure>
+            <div class="divider" aria-hidden="true"><span>‹&nbsp;›</span></div>
+            <input type="range" min="0" max="100" value="50" aria-label="How much of the messy input to show">
+          </div>
+          <div class="prompt" aria-live="polite" aria-atomic="true"><p id="request"></p><p id="seating"></p></div>
+          <div class="carousel-bar">
+            <button class="arrow" data-step="-1" aria-label="Previous dataset scene"><svg><use href="#i-prev"/></svg></button>
+            <div class="thumbs" id="scene-options" role="group" aria-label="Choose a dataset scene"></div>
+            <button class="arrow" data-step="1" aria-label="Next dataset scene"><svg><use href="#i-next"/></svg></button>
+          </div>
+          <p class="counter" id="scene-count"></p>
+        </article>
+        <p class="source"><a href="https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset" target="_blank" rel="noopener">Browse all 1,000 scenes on Hugging Face ↗</a></p>
+      </div>
+    </section>
+
+    <section class="alt" id="robot">
+      <div class="wrap" id="real-robot">
+        <h2>Real Robot Demonstrations</h2>
+        <p class="lead">We gave a UR5e arm with a wrist-mounted RGB-D camera the same instruction in four settings. The videos show the robot at 32× speed.</p>
+        <article class="viewer" id="robot-card" aria-roledescription="carousel" aria-label="Robot demonstrations">
+          <div class="carousel-bar">
+            <button class="arrow" data-step="-1" aria-label="Previous robot scene"><svg><use href="#i-prev"/></svg></button>
+            <div class="robot-options" id="robot-options" role="group" aria-label="Choose a robot scene"></div>
+            <button class="arrow" data-step="1" aria-label="Next robot scene"><svg><use href="#i-next"/></svg></button>
+          </div>
+          <div class="robot-media">
+            <video id="robot-vid" playsinline muted loop controls preload="none" poster="vid/dining.jpg" src="vid/dining.mp4" aria-label="Dining table demonstration"></video>
+            <div class="stills">
+              <a data-zoom href="img/dining-messy.jpg"><img id="i-messy" loading="lazy" alt="Initial scene"><span>Initial scene</span></a>
+              <a data-zoom href="img/dining-goal.jpg"><img id="i-goal" loading="lazy" alt="Generated goal"><span>Generated goal</span></a>
+              <a data-zoom href="img/dining-result.jpg"><img id="i-result" loading="lazy" alt="Robot result"><span>Robot result</span></a>
+            </div>
+          </div>
+          <div class="robot-caption" aria-live="polite" aria-atomic="true"><p id="robot-note"></p><span id="robot-count"></span></div>
+        </article>
+        <p class="trial-note">We reshuffled each table five times. Across the 20 trials, the robot succeeded on <strong>86% of individual pick-and-place attempts</strong>. A failed move triggered a retry of the full sequence.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Results</h2>
+        <p class="lead">Judges compared two arrangements twice, reversing the presentation order. A win means the judge preferred OrganizeIt. A reversed verdict counts as inconsistent.</p>
+        <div class="switch criteria" role="group" aria-label="Evaluation criterion">
+          <button data-criterion="tid" aria-pressed="true">Tidiness</button>
+          <button data-criterion="int" aria-pressed="false">User intent</button>
+        </div>
+        <div id="results-tables" aria-live="polite"></div>
+        <p class="note">In a separate study, six people and six vision-language models judged the same 100 scene pairs for tidiness. The human raters agreed with each other 83.0% of the time and with the models 79.9% of the time when both chose a winner.</p>
+        <details class="extra">
+          <summary>See the visual comparisons</summary>
+          <div class="duo">
+            <figure><a data-zoom href="img/sgbot.jpg"><img src="img/sgbot.jpg" alt="Messy scenes, SG-Bot placements and OrganizeIt placements" loading="lazy"></a><figcaption>Red boxes identify placement errors in SG-Bot results. Green boxes mark the corresponding regions for OrganizeIt.</figcaption></figure>
+            <figure><a data-zoom href="img/plan-ablation.jpg"><img src="img/plan-ablation.jpg" alt="Direct image generation compared with planning before editing" loading="lazy"></a><figcaption>With a plan, the image generator better preserves the objects and the user’s intent.</figcaption></figure>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="bibtex" class="alt">
+      <div class="wrap narrow">
+        <h2>BibTeX</h2>
+        <div class="citation">
+          <button id="copy"><svg><use href="#i-copy"/></svg><span aria-live="polite">Copy</span></button>
+          <pre><code id="bibtext">@inproceedings{huang2027organizeit,
+  title     = {{OrganizeIt}: Compiling Generated Images into Tidy Tabletop Arrangements},
+  author    = {Huang, Junshan and Ke, Xiyu and Li, Jintong and Liu, Litao and
+               Zhang, Duo and Yu, Jingjin},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  eprint    = {2612.04581},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url       = {https://arxiv.org/abs/2612.04581}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>OrganizeIt · Rutgers University · AAAI 2027</p>
+    <p>Scene pairs from the <a href="https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset">OrganizeIt Dataset</a> by the OrganizeIt authors (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), converted to WebP. <a href="https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset/blob/main/NOTICES.md">Asset credits</a>.</p>
+    <p>Design adapted from <a href="https://ru-arcl.github.io/DesignAgent/">DesignAgent</a> and <a href="https://ru-arcl.github.io/ADAPT-M/">ADAPT-M</a>, based on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  </footer>
+  <dialog id="image-view" aria-label="Enlarged figure">
+    <form method="dialog"><button aria-label="Close enlarged figure">×</button></form>
+    <img alt="">
+  </dialog>
 </body>
 </html>
