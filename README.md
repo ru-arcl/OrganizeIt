@@ -1,6 +1,14 @@
 # OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements
 
-[arXiv:2612.04581](https://arxiv.org/abs/2612.04581) · **AAAI 2027** · [Dataset](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset) · [Citation](#citation)
+[![arXiv: 2612.04581](https://img.shields.io/badge/arXiv-2612.04581-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.04581)
+[![Project Page](https://img.shields.io/badge/Project-Page-blue?logo=googlechrome&logoColor=white)](https://ru-arcl.github.io/OrganizeIt/)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/JunshanHuang/OrganizeIt-Dataset)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![PyTorch 2.8.0](https://img.shields.io/badge/PyTorch-2.8.0-EE4C2C?logo=pytorch&logoColor=white)
+![CUDA 12.8](https://img.shields.io/badge/CUDA-12.8-76B900?logo=nvidia&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+**AAAI 2027** · [Citation](#citation)
 
 Run a tabletop organization task from OrganizeIt-Dataset in SAPIEN and save a teleport video. The pipeline runs the local models sequentially on one GPU. Planning and goal image editing call the model provider in `config.toml`.
 
