@@ -1,0 +1,53 @@
+diff --git a/learning/training/predict_pose_refine.py b/learning/training/predict_pose_refine.py
+index d03627b..befaebb 100644
+--- a/learning/training/predict_pose_refine.py
++++ b/learning/training/predict_pose_refine.py
+@@ -22 +21,0 @@ from datareader import *
+-from learning.models.tensorrt_models import RefineNetTrt
+@@ -238,0 +238,2 @@ class PoseRefinePredictor:
++            from learning.models.tensorrt_models import RefineNetTrt
++
+diff --git a/learning/training/predict_score.py b/learning/training/predict_score.py
+index 20e54f0..8427f95 100644
+--- a/learning/training/predict_score.py
++++ b/learning/training/predict_score.py
+@@ -27 +26,0 @@ from datareader import *
+-from learning.models.tensorrt_models import ScoreNetTrt
+@@ -421,0 +421,2 @@ class ScorePredictor:
++            from learning.models.tensorrt_models import ScoreNetTrt
++
+@@ -645 +646 @@ class ScorePredictor:
+-        return scores, None
+\ No newline at end of file
++        return scores, None
+diff --git a/tools.py b/tools.py
+index 2e09ce3..46b2a94 100644
+--- a/tools.py
++++ b/tools.py
+@@ -330,2 +330,3 @@ def render_cad_mask(pose, mesh_model, K, w=640, h=480):
+-    sample_indices = np.random.choice(len(vertices), size=500, replace=False)
+-    vertices = vertices[sample_indices]
++    if len(vertices) > 500:
++        sample_indices = np.random.choice(len(vertices), size=500, replace=False)
++        vertices = vertices[sample_indices]
+@@ -819 +820,14 @@ def binary_search_depth(est,mesh, rgb, mask, K, depth_min=0.5, depth_max=2,w=640
+-def binary_search_scale(est,mesh, rgb,depth, mask, K, scale_min=0.2, scale_max=5,w=640, h=480, debug=False):
++def binary_search_scale(
++    est,
++    mesh,
++    rgb,
++    depth,
++    mask,
++    K,
++    scale_min=0.2,
++    scale_max=5,
++    w=640,
++    h=480,
++    debug=False,
++    register_iterations=5,
++):
+@@ -827 +841 @@ def binary_search_scale(est,mesh, rgb,depth, mask, K, scale_min=0.2, scale_max=5
+-        pose= est.register(K, rgb,depth, mask, 5)
++        pose= est.register(K, rgb, depth, mask, iteration=register_iterations)
+@@ -856 +869,0 @@ def binary_search_scale(est,mesh, rgb,depth, mask, K, scale_min=0.2, scale_max=5
+-

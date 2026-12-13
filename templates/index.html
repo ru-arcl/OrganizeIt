@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrganizeIt · Simulation</title>
+<link rel="stylesheet" href="/static/workbench.css">
+<body>
+<header>
+  <h1><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="15" y="2" width="9" height="9" rx="2"/><rect x="2" y="15" width="22" height="9" rx="2"/></svg>OrganizeIt</h1>
+  <span class="mode">Simulation · GT masks</span>
+  <div id="phase" role="status"></div>
+  <button id="timeline" popovertarget="stages" hidden>Stages ▾</button>
+  <ol id="stages" popover></ol>
+  <span id="clock">00:00</span>
+</header>
+{% set sections = ['Input', 'Plan', 'Segmentation', '3D & pose', 'Layout', 'Simulation'] %}
+<nav aria-label="Jump to module">
+{% for label in sections %}
+  <button type="button"><span>0{{ loop.index }}</span>{{ label }}</button>
+{% endfor %}
+</nav>
+{% macro image(key, title) %}
+<article id="{{ key }}">
+  <h2>{{ title }}<time></time></h2>
+  <div class="frame"><span>Waiting for output</span><img hidden alt="{{ title }}" tabindex="0"></div>
+</article>
+{% endmacro %}
+<main>
+  <section>
+    <form>
+      <label>Scene<select id="scene">
+        {% for name in scenes %}<option {{ 'selected' if name == active }}>{{ name }}</option>{% endfor %}
+      </select></label>
+      <label for="prompt">Task instruction</label>
+      <textarea id="prompt" required placeholder="Describe how to arrange the table"></textarea>
+      <small>Running sends images and instructions to your configured model provider.</small>
+      <button id="start" disabled>Start simulation</button>
+    </form>
+    {{ image('input', 'Current image') }}
+  </section>
+  <section>
+    <article id="plan"><h2>Organization plan<time></time></h2><p></p></article>
+    {{ image('goal', 'Goal image') }}
+  </section>
+  <section>
+    {{ image('gt', 'Current segmentation · GT') }}
+    {{ image('masks', 'Goal segmentation · SAM3') }}
+  </section>
+  <section>
+    {% for key, title in [('recgen','3D reconstruction · RecGen'),('rgbtrack','Pose estimation · RGBTrack')] %}
+    <article id="{{ key }}">
+      <h2>{{ title }}<time></time></h2>
+      <div class="progress"><strong>–/–</strong><span>Waiting to start</span></div>
+    </article>
+    {% endfor %}
+  </section>
+  <section>
+    {{ image('layout', 'Optimized layout') }}
+    <article id="moves"><h2>Movement plan<time></time></h2><ol></ol></article>
+  </section>
+  <section>
+    <article id="video">
+      <h2>Teleport<time></time></h2>
+      <div class="frame"><span>Waiting for video</span><video hidden controls muted playsinline loop></video></div>
+      <button id="toggle" hidden>Watch with refinement</button>
+    </article>
+    {{ image('result', 'Final placement') }}
+  </section>
+</main>
+<div id="error" role="alert" hidden></div>
+<details>
+  <summary>Run log <span id="run"></span></summary>
+  <pre></pre>
+</details>
+<dialog><button aria-label="Close preview">×</button><img alt=""></dialog>
+<script src="/static/workbench.js"></script>
+</body>
+</html>

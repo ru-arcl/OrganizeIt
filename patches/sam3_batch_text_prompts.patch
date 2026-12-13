@@ -1,0 +1,113 @@
+diff --git a/sam3/model/sam3_image_processor.py b/sam3/model/sam3_image_processor.py
+index 4d98fbf..84d659f 100644
+--- a/sam3/model/sam3_image_processor.py
++++ b/sam3/model/sam3_image_processor.py
+@@ -116,11 +116,39 @@ class Sam3Processor:
+         if "backbone_out" not in state:
+             raise ValueError("You must call set_image before set_text_prompt")
+ 
++        self.find_stage.img_ids = torch.tensor([0], device=self.device, dtype=torch.long)
++        self.find_stage.text_ids = torch.tensor([0], device=self.device, dtype=torch.long)
+         text_outputs = self.model.backbone.forward_text([prompt], device=self.device)
+         # will erase the previous text prompt if any
+         state["backbone_out"].update(text_outputs)
+         if "geometric_prompt" not in state:
+             state["geometric_prompt"] = self.model._get_dummy_prompt()
++        state["prompt_texts"] = [prompt]
++
++        return self._forward_grounding(state)
++
++    @torch.inference_mode()
++    def set_text_prompts(self, prompts: List[str], state: Dict):
++        """Sets multiple text prompts and runs the inference in one batch."""
++
++        if "backbone_out" not in state:
++            raise ValueError("You must call set_image before set_text_prompts")
++        if not isinstance(prompts, list) or len(prompts) == 0:
++            raise ValueError("prompts must be a non-empty list")
++
++        prompts = [str(prompt) for prompt in prompts]
++        num_prompts = len(prompts)
++        self.find_stage.img_ids = torch.zeros(
++            num_prompts, device=self.device, dtype=torch.long
++        )
++        self.find_stage.text_ids = torch.arange(
++            num_prompts, device=self.device, dtype=torch.long
++        )
++
++        text_outputs = self.model.backbone.forward_text(prompts, device=self.device)
++        state["backbone_out"].update(text_outputs)
++        state["geometric_prompt"] = self.model._get_dummy_prompt(num_prompts=num_prompts)
++        state["prompt_texts"] = list(prompts)
+ 
+         return self._forward_grounding(state)
+ 
+@@ -163,7 +191,16 @@ class Sam3Processor:
+                 if key in state["backbone_out"]:
+                     del state["backbone_out"][key]
+ 
+-        keys_to_del = ["geometric_prompt", "boxes", "masks", "masks_logits", "scores"]
++        keys_to_del = [
++            "geometric_prompt",
++            "boxes",
++            "masks",
++            "masks_logits",
++            "scores",
++            "prompt_texts",
++            "prompt_indices",
++            "query_indices",
++        ]
+         for key in keys_to_del:
+             if key in state:
+                 del state[key]
+@@ -196,10 +233,23 @@ class Sam3Processor:
+         out_probs = (out_probs * presence_score).squeeze(-1)
+ 
+         keep = out_probs > self.confidence_threshold
++        keep_indices = torch.nonzero(keep, as_tuple=False)
+         out_probs = out_probs[keep]
+         out_masks = out_masks[keep]
+         out_bbox = out_bbox[keep]
+ 
++        if keep_indices.numel() == 0:
++            prompt_indices = torch.zeros((0,), device=self.device, dtype=torch.long)
++            query_indices = torch.zeros((0,), device=self.device, dtype=torch.long)
++        elif keep_indices.shape[1] == 1:
++            prompt_indices = torch.zeros(
++                (keep_indices.shape[0],), device=self.device, dtype=torch.long
++            )
++            query_indices = keep_indices[:, 0]
++        else:
++            prompt_indices = keep_indices[:, 0]
++            query_indices = keep_indices[:, 1]
++
+         # convert to [x0, y0, x1, y1] format
+         boxes = box_ops.box_cxcywh_to_xyxy(out_bbox)
+ 
+@@ -219,4 +269,6 @@ class Sam3Processor:
+         state["masks"] = out_masks > 0.5
+         state["boxes"] = boxes
+         state["scores"] = out_probs
++        state["prompt_indices"] = prompt_indices
++        state["query_indices"] = query_indices
+         return state
+diff --git a/sam3/train/data/sam3_image_dataset.py b/sam3/train/data/sam3_image_dataset.py
+index 97efb1d..c2d94a7 100644
+--- a/sam3/train/data/sam3_image_dataset.py
++++ b/sam3/train/data/sam3_image_dataset.py
+@@ -15,7 +15,6 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union
+ import torch
+ import torch.utils.data
+ import torchvision
+-from decord import cpu, VideoReader
+ from iopath.common.file_io import g_pathmgr
+ 
+ from PIL import Image as PILImage
+@@ -202,6 +201,7 @@ class CustomCocoDetectionAPI(VisionDataset):
+             try:
+                 if ".mp4" in path and path[-4:] == ".mp4":
+                     # Going to load a video frame
++                    from decord import cpu, VideoReader
+                     video_path, frame = path.split("@")
+                     video = VideoReader(video_path, ctx=cpu(0))
+                     # Convert to PIL image
